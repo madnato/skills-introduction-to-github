@@ -42,6 +42,26 @@ If the exercise isn't ready in 20 seconds, please check the [Actions](../../acti
 
 </details>
 
+## Portal de recebimento de atestados
+
+O repositório também inclui um portal local para funcionários enviarem atestados e para o RH consultá-los.
+
+### Executar
+
+Requer Python 3.9 ou superior; não há dependências externas.
+
+```bash
+python3 app.py
+```
+
+Acesse `http://127.0.0.1:8000`. Os arquivos e os dados dos envios são gravados na pasta `data/`, que não é servida publicamente e está excluída do Git. O portal aceita PDF, JPG e PNG de até 10 MB.
+
+Configure `HR_USERNAME` e `HR_PASSWORD` para permitir que o RH acesse `http://127.0.0.1:8000/admin` e baixe os documentos. Sem essas variáveis, o acesso administrativo é desabilitado.
+
+### Dados sensíveis
+
+Atestados contêm dados de saúde. Este exemplo é local e não substitui uma solução de produção: não o exponha diretamente à internet nem a uma rede compartilhada. Para uso real, configure acesso por HTTPS, autenticação corporativa, permissões e retenção compatíveis com as políticas da empresa e a legislação aplicável. Proteja também os backups e o disco onde `data/` é armazenada.
+
 ---
 
 &copy; 2026 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
